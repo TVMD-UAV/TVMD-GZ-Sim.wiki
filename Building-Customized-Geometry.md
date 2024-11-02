@@ -1,5 +1,3 @@
-# Building Customized Geometry
-
 ## Required modifications
 Relative topic: [Control Allocation](https://docs.px4.io/main/en/concept/control_allocation.html)
 
