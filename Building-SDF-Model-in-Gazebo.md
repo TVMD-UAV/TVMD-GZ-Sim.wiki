@@ -14,22 +14,22 @@ Steps to generate a SDF:
 ### Export Autodesk Fusion 360 to URDF
 
 Upload the STEP (.step, .stp) file to Fusion 360 and directly open it (Do not open a new schetch and load it).
-![](https://hackmd.io/_uploads/r1_fUS-Jp.png)
+
+![image](https://github.com/user-attachments/assets/8edb4a6b-3f40-422b-9516-3b87a793e5ec)
 
 The urdf file can be exported from Autodesk fusion 360 using this [fusion2urdf](https://github.com/syuntoku14/fusion2urdf) add-in by clicking `utilities > ADD-INS > Scripts and Add-Ins`. Choose `URDF_Exporter` and click `Run`.
 
-:::warning
+> [!NOTE]
+> 1. Remember to set the unit to meters. (In Document Settings)
+>     
+>     ![image](https://github.com/user-attachments/assets/8a45e676-fb1b-4fbd-b262-1377f0c6bed8)
+> 2. Save a copy before exporting (The script will directly modify the file).
+> 3. The base link must be renamed to be **base_link**, and the structures will be generated according to the configurations of **joints** (in the joints > folder, which can be established using `SOLID > ASSEMBLE > joint`).
+> 4. [fusion2urdf](https://github.com/syuntoku14/fusion2urdf) requires all components to be independent, i.e., nested components are not allowed.
+> 5. The parant link must be **Component 2**, and the child link must be **Component 1**, e.g.,
+>  
+>     ![image](https://github.com/user-attachments/assets/15649328-b065-48f0-b207-479c119e9bb8)
 
-#### Notes
-
-1. Remember to set the unit to meters. (In Document Settings)
-    ![](https://hackmd.io/_uploads/SJWw-MBba.png)
-2. Save a copy before exporting (The script will directly modify the file).
-3. The base link must be renamed to be **base_link**, and the structures will be generated according to the configurations of **joints** (in the joints folder, which can be established using `SOLID > ASSEMBLE > joint`).
-4. [fusion2urdf](https://github.com/syuntoku14/fusion2urdf) requires all components to be independent, i.e., nested components are not allowed.
-5. The parant link must be **Component 2**, and the child link must be **Component 1**, e.g.,
-    ![](https://hackmd.io/_uploads/rk5pZ9gya.png)
-:::
 
 The output file structure should look like
 ```
@@ -144,9 +144,6 @@ The SDF file can be converted to SDF by
 gz sdf -p <path_to_urdf_fname> > <output_fname>
 ```
 
-:::warning
-#### Notes
-1. The inertia should be accurately calculated. Otherwise, the inertia check will not pass.
-2. Remove the libgazebo_ros_control.so plugin [Doc](https://github.com/osrf/subt/wiki/Model-Migration-Guide#sensors).
-
-:::
+> [!NOTE]
+> 1. The inertia should be accurately calculated. Otherwise, the inertia check will not pass.
+> 2. Remove the libgazebo_ros_control.so plugin [Doc](https://github.com/osrf/subt/wiki/Model-Migration-Guide#sensors).
