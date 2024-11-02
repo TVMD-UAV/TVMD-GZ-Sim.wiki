@@ -1,5 +1,3 @@
-# Building SDF Model in Gazebo
-
 ## SDF file 
 
 First of all, we need to prepare a SDF file. Since urdf only contains geometry information, but simulations require physical configurations. [Doc from Gazebo](https://gazebosim.org/docs/harmonic/building_robot)
